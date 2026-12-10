@@ -1,0 +1,1019 @@
+
+GWEN, GUIA, MORTA.html
+100%
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030711">
+  <title>Signal Whisk</title>
+  <style>
+    :root {
+      --ink: #e9f7ff;
+      --muted: #8fa9bf;
+      --blue: #43c7ff;
+      --cyan: #48fff4;
+      --magenta: #ff4de1;
+      --white: #ffffff;
+      --void: #02040b;
+      --indigo: #110a2c;
+      --line: rgba(128, 216, 255, .25);
+      --speed: 900ms;
+      --reading: 1.8rem;
+      --intensity: .75;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: var(--void);
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(16, 100, 172, .25), transparent 44rem),
+        linear-gradient(145deg, #02040b 0%, #051225 48%, #02040b 100%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      transition: background 1.6s ease;
+    }
+
+    body.signal-mode {
+      background:
+        radial-gradient(circle at 45% 25%, rgba(56, 73, 190, .25), transparent 42rem),
+        linear-gradient(150deg, #02040c 0%, var(--indigo) 60%, #050311 100%);
+    }
+
+    body.room-mode {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(28, 229, 255, .17), transparent 36rem),
+        linear-gradient(145deg, #050610, #10132e 52%, #04040a);
+    }
+
+    button, a { font: inherit; }
+
+    button {
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 5px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: -5rem;
+      z-index: 30;
+      padding: .7rem 1rem;
+      background: #fff;
+      color: #000;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .noise,
+    .signal-field,
+    .room-effects {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .noise {
+      z-index: 1;
+      opacity: .09;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent 0 3px,
+        rgba(151, 229, 255, .17) 4px,
+        transparent 5px
+      );
+      animation: scan 9s linear infinite;
+    }
+
+    .signal-field { z-index: 0; }
+
+    .signal-bar {
+      position: absolute;
+      bottom: 7vh;
+      width: 3px;
+      background: linear-gradient(to top, transparent, rgba(80, 205, 255, .38));
+      box-shadow: 0 0 16px rgba(72, 206, 255, .2);
+      transform-origin: bottom;
+      animation: breathe 4.5s ease-in-out infinite alternate;
+    }
+
+    .signal-bar:nth-child(1) { left: 8%; height: 11vh; animation-delay: -.5s; }
+    .signal-bar:nth-child(2) { left: 11%; height: 17vh; animation-delay: -1.2s; }
+    .signal-bar:nth-child(3) { left: 14%; height: 24vh; animation-delay: -2.1s; }
+    .signal-bar:nth-child(4) { right: 14%; height: 24vh; animation-delay: -1.7s; }
+    .signal-bar:nth-child(5) { right: 11%; height: 17vh; animation-delay: -.8s; }
+    .signal-bar:nth-child(6) { right: 8%; height: 11vh; animation-delay: -2.8s; }
+
+    .room-effects { z-index: 2; }
+
+    .pulse {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      opacity: 0;
+      animation: ping 1.5s ease-out forwards;
+    }
+
+    .flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: currentColor;
+      animation: flash 650ms ease-out forwards;
+    }
+
+    .final-dot {
+      position: fixed;
+      left: 50%;
+      top: 34%;
+      z-index: 3;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      opacity: 0;
+      background: var(--cyan);
+      box-shadow: 0 0 9px 3px var(--cyan), 0 0 40px 9px rgba(72, 255, 244, .28);
+      transform: translate(-50%, -50%);
+      transition: opacity 1.4s ease;
+    }
+
+    body.final-room .final-dot { opacity: .9; }
+    body.final-room .noise,
+    body.final-room .signal-field { opacity: 0; }
+
+    .utility {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem clamp(1rem, 3vw, 2.5rem);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .72rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      white-space: nowrap;
+    }
+
+    .progress::before {
+      content: "";
+      width: 2.2rem;
+      height: 1px;
+      background: var(--line);
+      box-shadow: 0 0 7px rgba(67, 199, 255, .5);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: .4rem;
+      flex-wrap: wrap;
+    }
+
+    .control,
+    .enter,
+    .continue {
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: rgba(2, 8, 19, .44);
+      color: #bfeaff;
+      transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+    }
+
+    .control {
+      padding: .52rem .67rem;
+      font: 600 .68rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .control:hover,
+    .enter:hover,
+    .continue:hover {
+      border-color: var(--blue);
+      color: #fff;
+      background: rgba(34, 130, 190, .14);
+    }
+
+    .stage {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 7rem clamp(1.2rem, 6vw, 7rem) 5rem;
+    }
+
+    .view.active { display: grid; }
+
+    .title-view {
+      place-items: center;
+      text-align: center;
+    }
+
+    .title-wrap { position: relative; }
+
+    h1 {
+      margin: 0;
+      color: #ddf6ff;
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 400;
+      letter-spacing: .12em;
+      line-height: .95;
+      text-shadow: 0 0 25px rgba(61, 194, 255, .24);
+    }
+
+    .frequency {
+      margin: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font: .69rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+    }
+
+    .enter,
+    .continue {
+      padding: .8rem 1.25rem;
+      font: .72rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .poem-view {
+      align-items: center;
+      justify-items: center;
+    }
+
+    .poem-shell {
+      width: min(100%, 59rem);
+      margin: auto;
+      transition: width 1s ease, opacity 1s ease;
+    }
+
+    .branch-title {
+      margin: 0 0 2rem;
+      color: var(--muted);
+      font: 500 .7rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .poem {
+      margin: 0;
+      font-size: clamp(1.14rem, 2.45vw, 1.75rem);
+      line-height: var(--reading);
+      letter-spacing: .012em;
+    }
+
+    .line {
+      display: block;
+      min-height: 1.7em;
+      margin: .32rem 0;
+      opacity: 1;
+    }
+
+    .js .opening .line {
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(3px);
+      transition: opacity 1.25s ease, transform 1.25s ease, filter 1.25s ease;
+    }
+
+    .js .opening .line.shown {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
+    .branch-link {
+      position: relative;
+      display: inline;
+      padding: .08em .1em;
+      border: 0;
+      border-bottom: 1px solid rgba(75, 210, 255, .38);
+      background: none;
+      color: #aeeaff;
+      text-align: left;
+      text-shadow: 0 0 13px rgba(67, 199, 255, .36);
+    }
+
+    .branch-link::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -.25rem;
+      left: 0;
+      height: 1px;
+      opacity: .4;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    }
+
+    .dissolve.ready {
+      animation: restrained-static 3.4s steps(2, end) infinite;
+    }
+
+    .room-link.ready {
+      animation: steady-glow 3.8s ease-in-out infinite;
+    }
+
+    .room-link.flicker { animation: one-flicker 800ms ease; }
+
+    .sequence-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-height: 3rem;
+      margin-top: 2.2rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .status-note {
+      color: var(--muted);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .signal-poem {
+      transition: margin 1.2s ease, line-height 1.2s ease;
+    }
+
+    .js .signal-poem .line {
+      opacity: 0;
+      filter: blur(9px);
+      transform: translateY(8px);
+      transition:
+        opacity 1.5s ease,
+        filter 1.7s ease,
+        transform 1.5s ease,
+        margin 1.1s ease;
+    }
+
+    .js .signal-poem .line.shown {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+
+    .js .signal-poem .line.fading { opacity: .56; }
+
+    .unsettled {
+      display: inline-block;
+      animation: settle 900ms ease-out;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: .08em;
+      height: .95em;
+      margin-left: .16em;
+      vertical-align: -.12em;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+      animation: blink 1.2s steps(1, end) infinite;
+    }
+
+    .room-shell {
+      width: min(96vw, 80rem);
+      transition: width 1s ease, opacity 1s ease, transform 1s ease;
+    }
+
+    .room-poem {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1rem, 5vw, 6rem);
+      row-gap: .15rem;
+      font-size: clamp(1rem, 2.2vw, 1.55rem);
+      line-height: 1.45;
+      transition: gap 700ms ease, opacity 900ms ease;
+    }
+
+    .js .room-poem .line {
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 500ms ease, transform 650ms ease, color 500ms ease;
+    }
+
+    .js .room-poem .line.shown {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .room-poem.crowded {
+      column-gap: .4rem;
+      row-gap: 0;
+      line-height: 1.22;
+    }
+
+    .room-shell.contract {
+      width: min(100%, 50rem);
+      transform: translateY(4vh);
+    }
+
+    .room-poem.final-state {
+      display: block;
+      text-align: center;
+    }
+
+    .room-poem.final-state .line:not(:last-child) { display: none; }
+
+    .room-poem.final-state .line:last-child {
+      display: block;
+      opacity: 1;
+      color: #e9ffff;
+      font-size: clamp(1.1rem, 3vw, 1.7rem);
+      text-shadow: 0 0 18px rgba(72, 255, 244, .25);
+    }
+
+    .noscript-note {
+      position: relative;
+      z-index: 40;
+      padding: 1rem;
+      background: #071329;
+      color: #eaf8ff;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes scan {
+      from { transform: translateY(-5px); }
+      to { transform: translateY(5px); }
+    }
+
+    @keyframes breathe {
+      from { opacity: .25; transform: scaleY(.7); }
+      to { opacity: .7; transform: scaleY(1); }
+    }
+
+    @keyframes restrained-static {
+      0%, 87%, 100% { opacity: 1; transform: translate(0); text-shadow: 0 0 13px rgba(67, 199, 255, .36); }
+      89% { opacity: .77; transform: translateX(.6px); text-shadow: -2px 0 rgba(72, 255, 244, .32), 2px 0 rgba(255, 77, 225, .2); }
+      91% { opacity: .92; transform: translateX(-.5px); }
+    }
+
+    @keyframes steady-glow {
+      0%, 100% { text-shadow: 0 0 10px rgba(67, 199, 255, .28); }
+      50% { text-shadow: 0 0 19px rgba(67, 199, 255, .6); }
+    }
+
+    @keyframes one-flicker {
+      0%, 25%, 48%, 100% { opacity: 1; }
+      13%, 38% { opacity: .35; }
+    }
+
+    @keyframes settle {
+      0% { transform: translate(2px, -1px); letter-spacing: .05em; }
+      40% { transform: translate(-2px, 1px); }
+      100% { transform: none; letter-spacing: inherit; }
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    @keyframes ping {
+      0% { opacity: 0; transform: scale(.4); }
+      20% { opacity: .8; }
+      100% { opacity: 0; transform: scale(7); }
+    }
+
+    @keyframes flash {
+      0%, 100% { opacity: 0; }
+      35% { opacity: .07; }
+    }
+
+    @media (max-width: 700px) {
+      .utility { align-items: flex-start; }
+      .controls { max-width: 15rem; }
+      .control { padding: .48rem .55rem; font-size: .62rem; }
+      .view { padding-top: 8.5rem; }
+      .poem { line-height: 1.63; }
+      .room-poem { display: block; }
+      .room-poem .line { margin-bottom: .3rem; }
+      h1 { letter-spacing: .06em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .2s !important;
+      }
+      .noise { animation: none; opacity: .035; }
+      .js .opening .line,
+      .js .signal-poem .line,
+      .js .room-poem .line {
+        transform: none;
+        filter: none;
+      }
+      .flash, .pulse { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to poem</a>
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="signal-field" aria-hidden="true">
+    <i class="signal-bar"></i><i class="signal-bar"></i><i class="signal-bar"></i>
+    <i class="signal-bar"></i><i class="signal-bar"></i><i class="signal-bar"></i>
+  </div>
+  <div id="roomEffects" class="room-effects" aria-hidden="true"></div>
+  <div class="final-dot" aria-hidden="true"></div>
+
+  <header class="utility" aria-label="Reader controls">
+    <div class="progress" aria-label="Current section"><span id="progressText">Threshold</span></div>
+    <div class="controls">
+      <button id="homeBtn" class="control" type="button" hidden>Return to Opening</button>
+      <button id="pauseBtn" class="control" type="button" aria-pressed="false" hidden>Pause</button>
+      <button id="restartBtn" class="control" type="button">Restart</button>
+      <button id="soundBtn" class="control" type="button" aria-pressed="false">Sound Off</button>
+    </div>
+  </header>
+
+  <main id="main" class="stage">
+    <section id="titleView" class="view title-view active" aria-labelledby="title">
+      <div class="title-wrap">
+        <h1 id="title">Signal Whisk</h1>
+        <p class="frequency">carrier found / distance unknown</p>
+        <button id="enterBtn" class="enter" type="button">Enter Signal</button>
+      </div>
+    </section>
+
+    <section id="openingView" class="view poem-view" aria-labelledby="openingHeading">
+      <div class="poem-shell">
+        <h2 id="openingHeading" class="sr-only">Opening Stanza</h2>
+        <p class="poem opening">
+          <span class="line">The bars are full, the line is strong and clear,</span>
+          <span class="line">yet distance stretches where the wires run.</span>
+          <span class="line">I send my heart in bytes, bright and sheer,</span>
+          <span class="line"><button class="branch-link dissolve" type="button" data-target="signal">a signal that dissolves before it's done</button>,</span>
+          <span class="line"><button class="branch-link room-link" type="button" data-target="room">a room of light where no one can be won</button>.</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="signalView" class="view poem-view" aria-labelledby="signalHeading">
+      <div class="poem-shell signal-shell">
+        <h2 id="signalHeading" class="branch-title">A Signal That Dissolves Before It's Done</h2>
+        <p class="poem signal-poem">
+          <span class="line">I type the words then pause, then delete,</span>
+          <span class="line">rewrite, then hesitate, then let them go -</span>
+          <span class="line">what if the message beats at incomplete,</span>
+          <span class="line">or finds you busy, or does not reach you so?</span>
+          <span class="line">I send my care in fragments, bit by bit,</span>
+          <span class="line">afraid to pour too much where it might spill -</span>
+          <span class="line">each keystroke holds a quiet, trembling fit:</span>
+          <span class="line">too much, too late, too little, and still.</span>
+          <span class="line">The screen confirms it sent, delivered, read -</span>
+          <span class="line">but never says if you received the heart.</span>
+          <span class="line">I watch the glowing lines above my head,</span>
+          <span class="line">and wonder where the living parts depart.<span class="cursor" aria-hidden="true"></span></span>
+        </p>
+        <div class="sequence-actions">
+          <button class="continue" type="button" data-continue="signal">Continue</button>
+          <span class="status-note" aria-hidden="true">transmission waiting</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="roomView" class="view poem-view" aria-labelledby="roomHeading">
+      <div class="poem-shell room-shell">
+        <h2 id="roomHeading" class="branch-title">A Room of Light Where No One Can Be Won</h2>
+        <p class="poem room-poem">
+          <span class="line">Notifications bloom like weeds in spring -</span>
+          <span class="line">a thousand greetings, none that truly see.</span>
+          <span class="line">The world is loud, the bright screens all sing,</span>
+          <span class="line">and every voice is calling out to me.</span>
+          <span class="line">I answer, like, reply, share, comment, join -</span>
+          <span class="line">yet no one asks what quiet lives inside.</span>
+          <span class="line">We shine together, bright and sharp and fine,</span>
+          <span class="line">but no one here has seen the place I hide.</span>
+          <span class="line">At night I dim the glow to find the dark,</span>
+          <span class="line">and find myself alone within the ray -</span>
+          <span class="line">the whole wide world is lit, precise and stark,</span>
+          <span class="line">and not a soul is walking where I stay.</span>
+        </p>
+        <div class="sequence-actions">
+          <button class="continue" type="button" data-continue="room">Continue</button>
+          <span class="status-note" aria-hidden="true">notifications waiting</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-note">JavaScript is disabled. The complete poem remains available below.</div>
+    <style>
+      .utility, .title-view, .sequence-actions, .branch-link { display: none !important; }
+      .view { display: grid !important; min-height: auto; padding: 3rem 1.25rem; }
+      .line { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .room-poem { display: block !important; }
+      .branch-link { color: inherit; }
+    </style>
+  </noscript>
+
+  <script>
+    document.documentElement.classList.add('js');
+
+    const state = {
+      view: 'title',
+      paused: false,
+      sound: false,
+      run: 0,
+      timers: [],
+      audio: null,
+      master: null,
+      nodes: new Set()
+    };
+
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const views = {
+      title: document.getElementById('titleView'),
+      opening: document.getElementById('openingView'),
+      signal: document.getElementById('signalView'),
+      room: document.getElementById('roomView')
+    };
+    const progressText = document.getElementById('progressText');
+    const soundBtn = document.getElementById('soundBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const roomEffects = document.getElementById('roomEffects');
+    const announcer = document.getElementById('announcer');
+
+    function schedule(fn, delay, run = state.run) {
+      const id = setTimeout(() => {
+        state.timers = state.timers.filter(timer => timer !== id);
+        if (run === state.run && !state.paused) fn();
+      }, reducedMotion.matches ? Math.min(delay, 120) : delay);
+      state.timers.push(id);
+      return id;
+    }
+
+    function clearSequence() {
+      state.run += 1;
+      state.timers.forEach(clearTimeout);
+      state.timers = [];
+      stopAudioNodes();
+      roomEffects.replaceChildren();
+      document.body.classList.remove('signal-mode', 'room-mode', 'final-room');
+      document.querySelectorAll('.shown, .fading, .ready, .flicker, .unsettled')
+        .forEach(el => el.classList.remove('shown', 'fading', 'ready', 'flicker', 'unsettled'));
+      document.querySelector('.room-poem').classList.remove('crowded', 'final-state');
+      document.querySelector('.room-shell').classList.remove('contract');
+      document.querySelector('.signal-poem').style.marginInline = '';
+      document.querySelector('.signal-poem').style.lineHeight = '';
+      document.querySelectorAll('.sequence-actions').forEach(el => { el.hidden = false; });
+    }
+
+    function switchView(name, updateHash = true) {
+      clearSequence();
+      state.view = name;
+      state.paused = false;
+      pauseBtn.textContent = 'Pause';
+      pauseBtn.setAttribute('aria-pressed', 'false');
+      Object.entries(views).forEach(([key, el]) => {
+        el.classList.toggle('active', key === name);
+        el.setAttribute('aria-hidden', String(key !== name));
+      });
+
+      const label = { title: 'Threshold', opening: 'Opening', signal: 'Signal', room: 'Room' }[name];
+      progressText.textContent = label;
+      homeBtn.hidden = name === 'title' || name === 'opening';
+      pauseBtn.hidden = name === 'title' || name === 'opening';
+
+      if (updateHash && name !== 'title') history.replaceState(null, '', `#${name}`);
+      if (name === 'title' && updateHash) history.replaceState(null, '', location.pathname + location.search);
+
+      if (name === 'opening') runOpening();
+      if (name === 'signal') prepareSignal();
+      if (name === 'room') prepareRoom();
+      announcer.textContent = `${label} section`;
+    }
+
+    // Opening sequence and branch selection.
+    function runOpening() {
+      const run = state.run;
+      const lines = [...document.querySelectorAll('.opening .line')];
+      risingTone();
+      lines.forEach((line, index) => schedule(() => {
+        line.classList.add('shown');
+        if (index === 3) noiseBurst(.045, .7);
+        if (index === 4) {
+          noiseBurst(.035, .65);
+          const roomLink = document.querySelector('.room-link');
+          roomLink.classList.add('flicker');
+          schedule(() => roomLink.classList.remove('flicker'), 900, run);
+        }
+      }, 350 + index * 1150, run));
+      schedule(() => {
+        document.querySelector('.dissolve').classList.add('ready');
+        document.querySelector('.room-link').classList.add('ready');
+      }, 350 + lines.length * 1150, run);
+    }
+
+    function prepareSignal() {
+      document.body.classList.add('signal-mode');
+      document.querySelector('[data-continue="signal"]').focus({ preventScroll: true });
+    }
+
+    function prepareRoom() {
+      document.body.classList.add('room-mode');
+      document.querySelector('[data-continue="room"]').focus({ preventScroll: true });
+    }
+
+    // Branch A: misted reveal, widening space, typing, beep, and static.
+    function runSignal() {
+      document.querySelector('#signalView .sequence-actions').hidden = true;
+      const run = state.run;
+      const poem = document.querySelector('.signal-poem');
+      const lines = [...poem.querySelectorAll('.line')];
+
+      lines.forEach((line, index) => {
+        schedule(() => {
+          line.classList.add('shown');
+          poem.style.marginInline = `${Math.min(index * 1.2, 12)}%`;
+          poem.style.lineHeight = `${1.65 + index * .045}`;
+          if (index < 4) typingClick(index);
+          if ([2, 5, 8].includes(index)) {
+            const word = line.firstChild;
+            if (word && word.nodeType === Node.TEXT_NODE) {
+              const span = document.createElement('span');
+              span.className = 'unsettled';
+              span.textContent = word.textContent;
+              line.replaceChild(span, word);
+            }
+          }
+          if (index > 5) lines[index - 5].classList.add('fading');
+          if (index === 7) echoBeep();
+          if (index === 9) noiseBurst(.06, 2.2);
+        }, 300 + index * 980, run);
+      });
+    }
+
+    // Branch B: increasingly dense alerts, flashes, then contraction and silence.
+    function runRoom() {
+      document.querySelector('#roomView .sequence-actions').hidden = true;
+      const run = state.run;
+      const poem = document.querySelector('.room-poem');
+      const shell = document.querySelector('.room-shell');
+      const lines = [...poem.querySelectorAll('.line')];
+
+      lines.forEach((line, index) => {
+        schedule(() => {
+          line.classList.add('shown');
+          if (index >= 3) poem.classList.add('crowded');
+          createPulse(index);
+          alertTone(index);
+          if ([2, 5, 8].includes(index)) createFlash(index);
+          if (index >= 8) {
+            line.style.opacity = `${1 - (index - 8) * .1}`;
+            shell.style.opacity = `${1 - (index - 8) * .06}`;
+          }
+          if (index === lines.length - 1) {
+            stopAudioNodes();
+            schedule(() => {
+              poem.classList.add('final-state');
+              shell.classList.add('contract');
+              shell.style.opacity = '1';
+              document.body.classList.add('final-room');
+              announcer.textContent = 'The room falls silent.';
+            }, 800, run);
+          }
+        }, 250 + index * Math.max(440, 900 - index * 38), run);
+      });
+    }
+
+    function createPulse(index) {
+      if (reducedMotion.matches) return;
+      const pulse = document.createElement('i');
+      pulse.className = 'pulse';
+      pulse.style.left = `${8 + Math.random() * 84}%`;
+      pulse.style.top = `${12 + Math.random() * 75}%`;
+      pulse.style.color = ["var(--cyan)", "var(--magenta)", "var(--white)"][index % 3];
+      roomEffects.appendChild(pulse);
+      pulse.addEventListener('animationend', () => pulse.remove(), { once: true });
+    }
+
+    function createFlash(index) {
+      if (reducedMotion.matches) return;
+      const flash = document.createElement('i');
+      flash.className = 'flash';
+      flash.style.color = ["var(--cyan)", "var(--magenta)", "var(--white)"][index % 3];
+      roomEffects.appendChild(flash);
+      flash.addEventListener('animationend', () => flash.remove(), { once: true });
+    }
+
+    // Web Audio is initialized only after the reader enables sound.
+    function ensureAudio() {
+      if (!state.audio) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return false;
+        state.audio = new AudioContext();
+        state.master = state.audio.createGain();
+        state.master.gain.value = .12;
+        state.master.connect(state.audio.destination);
+      }
+      if (state.audio.state === 'suspended') state.audio.resume();
+      return true;
+    }
+
+    function track(node) {
+      state.nodes.add(node);
+      node.addEventListener?.('ended', () => state.nodes.delete(node), { once: true });
+      return node;
+    }
+
+    function stopAudioNodes() {
+      state.nodes.forEach(node => {
+        try { node.stop?.(); } catch (_) {}
+        try { node.disconnect?.(); } catch (_) {}
+      });
+      state.nodes.clear();
+    }
+
+    function tone(frequency, duration, type = 'sine', gainValue = .1, when = 0) {
+      if (!state.sound || !ensureAudio()) return;
+      const now = state.audio.currentTime + when;
+      const osc = track(state.audio.createOscillator());
+      const gain = track(state.audio.createGain());
+      osc.type = type;
+      osc.frequency.setValueAtTime(frequency, now);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(.001, gainValue), now + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      osc.connect(gain).connect(state.master);
+      osc.start(now);
+      osc.stop(now + duration + .04);
+    }
+
+    function risingTone() {
+      if (!state.sound || !ensureAudio()) return;
+      const now = state.audio.currentTime;
+      const osc = track(state.audio.createOscillator());
+      const gain = track(state.audio.createGain());
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(510, now + 5.5);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(.045, now + .5);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + 5.7);
+      osc.connect(gain).connect(state.master);
+      osc.start(now);
+      osc.stop(now + 5.8);
+    }
+
+    function noiseBurst(level = .04, duration = .7) {
+      if (!state.sound || !ensureAudio()) return;
+      const length = Math.ceil(state.audio.sampleRate * duration);
+      const buffer = state.audio.createBuffer(1, length, state.audio.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+      const source = track(state.audio.createBufferSource());
+      const filter = track(state.audio.createBiquadFilter());
+      const gain = track(state.audio.createGain());
+      source.buffer = buffer;
+      filter.type = 'bandpass';
+      filter.frequency.value = 1700;
+      filter.Q.value = .6;
+      const now = state.audio.currentTime;
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(level, now + duration * .35);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      source.connect(filter).connect(gain).connect(state.master);
+      source.start();
+      source.stop(now + duration);
+    }
+
+    function typingClick(index) {
+      tone(780 - index * 85, .035, 'square', .035);
+      if (index < 3) tone(620 - index * 50, .025, 'square', .018, .12 + index * .07);
+    }
+
+    function echoBeep() {
+      tone(580, .3, 'sine', .075);
+      tone(580, .28, 'sine', .032, .38);
+      tone(580, .25, 'sine', .014, .72);
+    }
+
+    function alertTone(index) {
+      const frequencies = [760, 970, 1240, 680];
+      const density = index > 6 ? 3 : index > 3 ? 2 : 1;
+      for (let i = 0; i < density; i++) {
+        tone(frequencies[(index + i) % frequencies.length], .13 + i * .03, i % 2 ? 'triangle' : 'sine', .035, i * .11);
+      }
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      soundBtn.textContent = state.sound ? 'Sound On' : 'Sound Off';
+      soundBtn.setAttribute('aria-pressed', String(state.sound));
+      if (state.sound) {
+        ensureAudio();
+        tone(440, .16, 'sine', .035);
+      } else {
+        stopAudioNodes();
+      }
+    }
+
+    function togglePause() {
+      state.paused = !state.paused;
+      pauseBtn.textContent = state.paused ? 'Resume' : 'Pause';
+      pauseBtn.setAttribute('aria-pressed', String(state.paused));
+      if (state.paused) {
+        state.timers.forEach(clearTimeout);
+        state.timers = [];
+        stopAudioNodes();
+        announcer.textContent = 'Sequence paused.';
+      } else {
+        const current = state.view;
+        switchView(current, false);
+        if (current === 'signal') runSignal();
+        if (current === 'room') runRoom();
+        announcer.textContent = 'Sequence resumed from the beginning.';
+      }
+    }
+
+    document.getElementById('enterBtn').addEventListener('click', () => switchView('opening'));
+    document.querySelectorAll('.branch-link').forEach(button => {
+      button.addEventListener('click', () => switchView(button.dataset.target));
+    });
+    document.querySelectorAll('[data-continue]').forEach(button => {
+      button.addEventListener('click', () => {
+        button.dataset.continue === 'signal' ? runSignal() : runRoom();
+      });
+    });
+    soundBtn.addEventListener('click', toggleSound);
+    pauseBtn.addEventListener('click', togglePause);
+    homeBtn.addEventListener('click', () => switchView('opening'));
+    restartBtn.addEventListener('click', () => switchView('title'));
+
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape' && state.view !== 'title' && state.view !== 'opening') {
+        event.preventDefault();
+        switchView('opening');
+      }
+    });
+
+    addEventListener('hashchange', () => {
+      const destination = location.hash.slice(1);
+      if (['opening', 'signal', 'room'].includes(destination) && destination !== state.view) {
+        switchView(destination, false);
+      }
+    });
+
+    const initial = location.hash.slice(1);
+    if (['opening', 'signal', 'room'].includes(initial)) switchView(initial, false);
+  </script>
+</body>
+</html>
+Displaying GWEN, GUIA, MORTA.html.
