@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflections &amp; Synthesis | ELT 8214 Academic e-Portfolio</title>
+  <meta name="description" content="Reimagining Literature and Literacy: A Personal Reflection on 21st-Century ELT by Gwen Leanne L. Sison.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="woven-ribbon" aria-hidden="true"></div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <path d="M16.5 6.5C11.5 7 7.5 11.4 7.5 16.5C7.5 20.8 10.6 23.5 14.3 23.5C18.8 23.5 21.8 19.3 21.8 14C21.8 10.2 19.6 6.2 16.5 6.5Z" fill="#f4b925"/>
+            <path d="M16.5 6.5C18.4 4.2 21.8 3.6 24 4.8C22.4 7.2 19.5 8.1 16.5 6.5Z" fill="#e7f0ec"/>
+            <path d="M14.5 11.5C12.2 12.8 11.2 15.6 11.8 18.4" stroke="#d96b27" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Academic e-Portfolio</span>
+          <span class="brand__sub">ELT 8214 · USeP Graduate School</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="topic-presentations.html">My Topic Presentations</a></li>
+          <li><a href="class-outputs.html">Class Presentations &amp; Outputs</a></li>
+          <li><a href="reflections.html" aria-current="page">Reflections &amp; Synthesis</a></li>
+          <li><a href="curriculum-vitae.html">Curriculum Vitae</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" type="button" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="brand__title">Navigation</span>
+      <button class="mobile-drawer__close" type="button" id="navClose" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="topic-presentations.html">My Topic Presentations</a></li>
+      <li><a href="class-outputs.html">Class Presentations &amp; Workshop Outputs</a></li>
+      <li><a href="reflections.html" aria-current="page">Reflections &amp; Synthesis</a></li>
+      <li><a href="curriculum-vitae.html">Curriculum Vitae</a></li>
+    </ul>
+    <div class="mobile-drawer__meta">
+      <strong>Component C:</strong> Academic Reflections, Course Synthesis &amp; References.
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 1. Unified Academic Page Banner (Consistent Across All Pages) -->
+    <section class="page-banner woven-surface">
+      <div class="container page-banner__inner">
+        <span class="page-banner__eyebrow">ELT 8214 · 21st Century Literature and Literary Appreciation</span>
+        <h1>Reflections &amp; Synthesis</h1>
+        <p>
+          A critical reflection on the insights, challenges, and learning experiences that shaped my understanding of 21st-century literature and literary appreciation.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Animated Quote Section (Steady Client Profile Photo + Verbatim Reflection Excerpts) -->
+    <section class="quote-showcase" id="quoteShowcase" aria-roledescription="carousel" aria-label="Featured Reflection Quotations">
+      <img class="quote-showcase__bg" src="assets/images/bg.jpg" alt="" aria-hidden="true">
+      <div class="quote-showcase__scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="quote-stage">
+          <!-- Balanced Profile Portrait Frame (stays visible while quotes transition) -->
+          <div class="quote-portrait-wrap">
+            <div class="quote-portrait-frame">
+              <img id="quotePortrait" src="assets/images/profile.jpg" alt="Portrait of Gwen Leanne L. Sison">
+            </div>
+          </div>
+
+          <!-- Elevated Quotation Card -->
+          <div class="quote-card">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="quote-content" id="quoteContent" aria-live="off">
+              <blockquote class="quote-text" id="quoteText">
+                My biggest realization is that literature is not a static museum of canonical texts; it is a living, breathing cultural, linguistic, and ideological practice.
+              </blockquote>
+              <div class="quote-attribution">
+                <span class="quote-author" id="quoteAuthor">Gwen Leanne L. Sison</span>
+                <span class="quote-source" id="quoteSource">Reimagining Literature and Literacy: A Personal Reflection on 21st-Century ELT</span>
+              </div>
+            </div>
+
+            <div class="quote-controls">
+              <div class="quote-nav-group">
+                <button class="quote-nav-btn" type="button" id="quotePrev" aria-label="Previous quotation">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="quote-nav-btn" type="button" id="quoteNext" aria-label="Next quotation">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <span class="quote-counter" id="quoteCounter">01 / 03</span>
+              </div>
+
+              <div class="quote-dots" id="quoteDots" role="tablist" aria-label="Select quotation"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Complete Verbatim Reflection & Synthesis Essay (Pages 5–10 of ATTACHMENTS-1.docx) -->
+    <section class="section">
+      <div class="container synthesis-wrapper">
+        <article class="synthesis-article">
+          <header class="synthesis-article__header">
+            <span class="eyebrow">Reflections and Synthesis</span>
+            <h2>Reimagining Literature and Literacy: A Personal Reflection on 21st-Century ELT</h2>
+          </header>
+
+          <!-- Introduction -->
+          <section class="synthesis-section" id="introduction">
+            <div class="synthesis-prose">
+              <p>
+                Stepping into the discussions and workshops of this course has fundamentally reshaped how I see myself as a reader, a scholar, and an English language educator. For much of my teaching journey, my approach to literature rested comfortably on conventional pillars—poetry, short stories, novels, and drama. While I still value these traditional forms, our class sessions challenged me to question the invisible boundaries I had drawn around what "counts" as literature and to confront the pedagogical habits I carry into the classroom.
+              </p>
+              <p>
+                My biggest realization is that literature is not a static museum of canonical texts; it is a living, breathing cultural, linguistic, and ideological practice. Engaging with doodle fiction, graphic novels, six-word flash fiction, manga, digital fiction, text-talk novels, science fiction, blogs, creative nonfiction, and hyper-poetry showed me firsthand how storytelling evolves alongside technology, communication, and human identity. These forms forced me to rethink my own definitions of reading, writing, and literacy.
+              </p>
+              <p>
+                Just as transformative was realizing that I can never separate literary interpretation from questions of power, identity, culture, and ideology. Working through psychoanalytic, Marxist, feminist, reader-response, postcolonial, critical race, new historicist, queer, cultural studies, and critical disability lenses reminded me that a text never holds just one fixed meaning—it shifts depending on who is reading and what questions they dare to ask.
+              </p>
+              <p>
+                Taken together, these experiences have solidified a core conviction for my own teaching: literature education cannot simply be about transmitting plot summaries or literary terms. My responsibility is to nurture learners who can decode complex meanings, spot hidden ideological assumptions, honor diverse human experiences, create across multiple modes, and engage thoughtfully with the world around them.
+              </p>
+            </div>
+          </section>
+
+          <!-- Cultural Geometric Separator -->
+          <div class="article-separator" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L22 12L12 22L2 12L12 2Z" stroke="#d96b27" stroke-width="1.5" fill="#fdf2d0"/>
+              <path d="M12 7L17 12L12 17L7 12L12 7Z" fill="#1d4b3a"/>
+            </svg>
+          </div>
+
+          <!-- Contemporary Literary Genres -->
+          <section class="synthesis-section" id="contemporary-genres">
+            <h2>Contemporary Literary Genres: Expanding My Boundaries of Literature</h2>
+            <div class="synthesis-prose">
+              <p>
+                Exploring contemporary genres opened my eyes to how literary innovation mirrors the way people actually communicate today. I no longer see doodle fiction, graphic novels, six-word flash fiction, manga, digital fiction, text-talk novels, science fiction, blogs, creative nonfiction, or hyper-poetry as mere "hooks" to keep students entertained. Instead, I recognize them as legitimate, sophisticated ways people construct narratives, negotiate identities, and share lived realities.
+              </p>
+              <p>
+                Doodle fiction, in particular, dismantled my old assumptions about the divide between drawing and writing. Seeing how handwritten text, sketches, symbols, and annotations work together showed me that illustrations are far from decorative—they carry emotion, build character, and drive narrative tension. In my own English Language Teaching (ELT) classrooms, I now see how liberating this can be for learners who struggle to express complex ideas solely through dense paragraphs, giving them a visual bridge to demonstrate deep comprehension.
+              </p>
+              <p>
+                Graphic novels pushed this realization even further by reminding me that reading involves interpreting panels, sequencing, and the silent spaces between frames. As McCloud (1993) explains, comics rely on readers to actively infer what happens in the "gutter" between images. I find this deeply valuable in my teaching because it challenges the elitist assumption that literary complexity requires walls of text. Still, I know that bringing graphic novels into my class demands rigor—I must guide my students to analyze framing, symbolism, perspective, and visual composition with the same seriousness we give traditional prose.
+              </p>
+              <p>
+                Manga added another layer to my thinking by highlighting how deeply cultural context shapes storytelling. While my Filipino learners are already immersed in Japanese pop culture, our discussions reminded me that familiarity is not the same as critical cultural literacy. In my classes, I want to use manga not just because students enjoy it, but as an entry point to interrogate cultural identity, gender norms, social expectations, and intercultural dynamics.
+              </p>
+              <p>
+                Six-word flash fiction taught me a lesson I wish I had learned earlier as both a writer and teacher: depth does not require length. Crafting and analyzing six-word stories showed me how agonizingly deliberate every word choice becomes when space is scarce. For my ELT students, this form is a goldmine for sharpening vocabulary precision, syntactic control, and inferential reading—proving that what is left unsaid often speaks the loudest.
+              </p>
+              <p>
+                Digital fiction and text-talk novels forced me to reconsider how I view my students' daily screen habits. Rather than treating digital messaging as a threat to formal writing, I have come to appreciate how hyperlinks, multimedia, nonlinear paths, and chat conventions actively shape narrative meaning, as Hayles (2008) argues. In my lessons, I want to help students examine how tone, register, and audience shift in digital spaces—while still equipping them to navigate the boundary between casual online banter and formal academic discourse.
+              </p>
+              <p>
+                Science fiction invited me to reclaim imagination as a serious intellectual tool rather than mere escapism. Looking at speculative narratives through a pedagogical lens showed me how naturally they spark urgent classroom conversations about artificial intelligence, surveillance, environmental stewardship, and social inequality. When my students read science fiction, they are not just predicting the future; they are interrogating the present and imagining fairer alternatives.
+              </p>
+              <p>
+                Blogs and creative nonfiction offered me practical pathways to make writing feel real to my students. Blogs turn classroom exercises into public authorship, pushing learners to think about audience, voice, and digital credibility. Meanwhile, creative nonfiction reaffirmed my belief that my students' own memories, struggles, and lived truths deserve literary craft—teaching them that personal experience can be shaped into art without sacrificing honesty.
+              </p>
+              <p>
+                Finally, hyper-poetry challenged my traditional instincts about what a poem looks and sounds like. Experiencing poetry that moves, clicks, and layers sound with image showed me how sensory and interactive verse can be, inspiring me to help my students explore the creative intersection of language and technology.
+              </p>
+              <p>
+                Ultimately, these genres taught me that embracing diverse forms of expression does not mean lowering academic standards; it means expanding my analytical toolkit to honor how 21st-century narratives actually work.
+              </p>
+            </div>
+          </section>
+
+          <!-- Cultural Geometric Separator -->
+          <div class="article-separator" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L22 12L12 22L2 12L12 2Z" stroke="#d96b27" stroke-width="1.5" fill="#fdf2d0"/>
+              <path d="M12 7L17 12L12 17L7 12L12 7Z" fill="#1d4b3a"/>
+            </svg>
+          </div>
+
+          <!-- Multimodality -->
+          <section class="synthesis-section" id="multimodality">
+            <h2>Multimodality and Embracing 21st-Century Literacies</h2>
+            <div class="synthesis-prose">
+              <p>
+                A major takeaway from this course is my commitment to cultivating multiliteracies in my teaching. Reading the New London Group (1996) challenged me to question classroom practices that treat traditional print essays as the sole measure of intelligence. Today's world communicates through linguistic, visual, auditory, gestural, spatial, and digital channels simultaneously—and as Kress (2010) notes, each mode contributes its own distinct meaning.
+              </p>
+              <p>
+                Recent research confirms what I have observed in my own students: Lim et al. (2022) highlight the value of connecting English instruction to learners' everyday multimodal texts, while Rahmanu and Molnár (2024) demonstrate how multimodal immersion strengthens core language competencies in higher education. These insights reinforce my conviction that multimodality cannot remain an occasional "fun project" in my syllabus—it must be central to how I teach English.
+              </p>
+              <p>
+                This matters deeply to me because I have taught too many bright students who felt "behind" simply because their strengths were visual, oral, or digital rather than strictly print-based. Offering multimodal pathways gives those learners fair ways to show what they know, even as I continue scaffolding their academic reading and writing. More importantly, I want my students to move from passive consumers to active creators—turning stories into graphic sequences, distilling life moments into six-word narratives, or composing digital poetry. At the same time, I remind myself never to let flashy tech overshadow substance; every digital tool I introduce must serve clear literary and linguistic growth.
+              </p>
+            </div>
+          </section>
+
+          <!-- Cultural Geometric Separator -->
+          <div class="article-separator" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L22 12L12 22L2 12L12 2Z" stroke="#d96b27" stroke-width="1.5" fill="#fdf2d0"/>
+              <path d="M12 7L17 12L12 17L7 12L12 7Z" fill="#1d4b3a"/>
+            </svg>
+          </div>
+
+          <!-- Literary Theories and Criticism -->
+          <section class="synthesis-section" id="literary-theories">
+            <h2>Literary Theories and Criticism: Learning to Read Beyond the Surface</h2>
+            <div class="synthesis-prose">
+              <p>
+                If contemporary genres broadened <em>what</em> I want to teach, critical theories transformed <em>how</em> I read and guide interpretation. Engaging with psychoanalytic, Marxist, feminist, reader-response, postcolonial, critical race, new historicist, queer, cultural studies, and critical disability theories taught me that strong literary analysis is less about finding "the right answer" and more about asking sharper questions. I realized that no single theory holds a monopoly on truth; instead, each lens illuminates different human, social, and ideological layers within a text.
+              </p>
+              <p>
+                <strong>Psychoanalytic criticism</strong> showed me how to help students look beneath surface plot actions to explore hidden desires, fears, and internal conflicts—while keeping their claims anchored in concrete textual evidence.
+              </p>
+              <p>
+                <strong>Marxist criticism</strong> resonated with my desire to connect literature to real-world economic disparities, helping my learners see how class, labor, and material privilege shape characters' choices and reflect broader social inequalities.
+              </p>
+              <p>
+                <strong>Feminist criticism</strong>, enriched by Crenshaw's (1989) framework of intersectionality, pushed me to examine how texts construct gender and authority alongside race and class, ensuring female and marginalized voices are never flattened or ignored.
+              </p>
+              <p>
+                <strong>Reader-response criticism</strong> affirmed what I value most about student-centered teaching. Drawing on Rosenblatt's (1978) view of reading as a living transaction, I want my students to bring their personal histories and emotions into the room—while learning to back up their gut reactions with disciplined textual proof.
+              </p>
+              <p>
+                <strong>Postcolonial theory</strong> hit closest to home for me as a Philippine educator. Engaging with Said (1978) and Bhabha (1994) sharpened my awareness of how colonial histories still echo in our classrooms—from which languages carry prestige to whose stories get told. Postcolonial criticism empowers my Filipino students to interrogate cultural hybridity, linguistic hierarchy, and resistance in the texts they read.
+              </p>
+              <p>
+                <strong>Critical race theory</strong> (Crenshaw, 1989) gave me sharper language to help students spot racialized stereotypes and institutional bias embedded in cultural narratives.
+              </p>
+              <p>
+                <strong>New historicism</strong> (Greenblatt, 1988) reminded me never to teach a text in a vacuum, encouraging me to pair literary works with the historical documents and social debates of their era.
+              </p>
+              <p>
+                <strong>Queer theory</strong> (Butler, 1990) challenged me to question rigid, normative assumptions about gender and identity, opening space in my classroom to examine how texts either police or liberate human belonging.
+              </p>
+              <p>
+                <strong>Cultural studies</strong> (Hall, 1997) validated my instinct to bring films, advertisements, and social media into literary conversations, showing students how everyday media manufactures cultural meaning.
+              </p>
+              <p>
+                <strong>Critical disability theory</strong> (Garland-Thomson, 1997) convicted me to examine how bodily and cognitive differences are represented in literature, pushing my students to recognize agency and challenge ableist stereotypes.
+              </p>
+              <p>
+                Together, these lenses turned literary criticism from an intimidating academic exercise into a deeply human practice of empathy, skepticism, and social awareness.
+              </p>
+            </div>
+          </section>
+
+          <!-- Cultural Geometric Separator -->
+          <div class="article-separator" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L22 12L12 22L2 12L12 2Z" stroke="#d96b27" stroke-width="1.5" fill="#fdf2d0"/>
+              <path d="M12 7L17 12L12 17L7 12L12 7Z" fill="#1d4b3a"/>
+            </svg>
+          </div>
+
+          <!-- Integrating Genres and Theories -->
+          <section class="synthesis-section" id="integrating-genres-theories">
+            <h2>Integrating Genres and Theories in My ELT Classroom</h2>
+            <div class="synthesis-prose">
+              <p>
+                My most practical breakthrough in this course was realizing that contemporary genres and critical theories belong together in daily classroom practice. Teaching them in isolation misses their real power; weaving them together invites students to interpret, critique, and create all at once.
+              </p>
+              <p>
+                In my future lessons, I can envision my students examining a graphic novel through a feminist lens to see how panel framing constructs gender roles, unpacking manga through cultural studies, or critiquing technological inequality in science fiction through Marxist theory. They might bring personal experience to creative nonfiction via reader-response, trace colonial power dynamics in digital fiction, examine marginalized voices through student blogs, or explore how form shapes meaning in hyper-poetry.
+              </p>
+              <p>
+                This synthesis allows me to step away from lecture-heavy, teacher-dominated literature classes and build collaborative spaces where students actively construct and defend their own interpretations. Of course, I know I cannot simply throw ten theoretical terms at learners and expect magic. My role is to scaffold—modeling analytical reading, demystifying concepts, and gradually handing over intellectual ownership. My assessments must evolve too: as Lim et al. (2024) emphasize, if I ask students to create multimodal work, my rubrics must value both their linguistic precision and the thoughtfulness of their visual, digital, and structural choices.
+              </p>
+            </div>
+          </section>
+
+          <!-- Cultural Geometric Separator -->
+          <div class="article-separator" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L22 12L12 22L2 12L12 2Z" stroke="#d96b27" stroke-width="1.5" fill="#fdf2d0"/>
+              <path d="M12 7L17 12L12 17L7 12L12 7Z" fill="#1d4b3a"/>
+            </svg>
+          </div>
+
+          <!-- Personal and Professional Transformation -->
+          <section class="synthesis-section" id="personal-transformation">
+            <h2>Personal and Professional Transformation</h2>
+            <div class="synthesis-prose">
+              <p>
+                Beyond new frameworks and reading lists, this course prompted an honest reassessment of my own identity as an educator. It reminded me that good teaching requires constantly questioning my habits and staying responsive to who my students actually are today.
+              </p>
+              <p>
+                I have come to realize that explaining literary devices, summarizing plots, and listing themes are only starting points—not the finish line. My real goal is to help learners see how texts construct meaning, mirror society, and participate in cultural conversations. Embracing my role as a facilitator of inquiry means letting go of the need to be the sole authority in the room. It means welcoming unexpected interpretations from my students and staying humble enough to learn alongside them.
+              </p>
+              <p>
+                Reading Veliz and Nguyen (2025) affirmed what I felt throughout our workshops: true pedagogical innovation isn't about mastering the latest app—it is about reflective positioning and genuine responsiveness to learners' lives. Every graphic novel, blog, or theoretical lens I bring into my classroom must serve an authentic learning purpose, never mere novelty.
+              </p>
+              <p>
+                This journey also sharpened my sense of equity and ethics. While I am excited about digital genres, I am acutely aware that not all of my learners share equal access to devices or reliable internet. Designing inclusive lessons means offering low-tech or offline alternatives so technology never widens educational gaps. Likewise, leading discussions on colonialism, race, gender, class, sexuality, and disability demands courage and care—I must cultivate a classroom climate where students feel safe to wrestle with uncomfortable questions while ensuring marginalized voices are protected and respected.
+              </p>
+            </div>
+          </section>
+
+          <!-- Cultural Geometric Separator -->
+          <div class="article-separator" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L22 12L12 22L2 12L12 2Z" stroke="#d96b27" stroke-width="1.5" fill="#fdf2d0"/>
+              <path d="M12 7L17 12L12 17L7 12L12 7Z" fill="#1d4b3a"/>
+            </svg>
+          </div>
+
+          <!-- Toward a More Critical and Multiliterate Future -->
+          <section class="synthesis-section" id="multiliterate-future">
+            <h2>Toward a More Critical and Multiliterate Future</h2>
+            <div class="synthesis-prose">
+              <p>
+                Looking back across our workshops and discussions, I leave this course with a renewed vision of literature as an evolving, multimodal, and deeply consequential human practice. I have realized that the future of literature teaching does not force a choice between classic canons and contemporary digital forms; rather, it thrives in the dialogue between tradition, innovation, critical theory, and my students' lived experiences.
+              </p>
+              <p>
+                As I carry these lessons forward into my own classrooms, my challenge is clear: to design learning experiences that are intellectually rigorous yet accessible, theoretically grounded yet deeply human, technologically aware yet ethically inclusive.
+              </p>
+              <p>
+                Ultimately, this course reminded me why I chose to teach English in the first place. Teaching literature in the 21st century is not merely about teaching students how to read words on a page—it is about empowering them to read the world, question representation, honor diverse lives, and use every communicative tool at their disposal to participate thoughtfully and compassionately in society.
+              </p>
+            </div>
+          </section>
+        </article>
+
+        <!-- 4. Visually Distinct References Section (Exact 15 APA References from ATTACHMENTS-1.docx) -->
+        <section class="references-section" id="references" aria-labelledby="referencesHeading">
+          <div class="references-card">
+            <div class="references-banner woven-surface">
+              <div class="doc-category__banner-info">
+                <span class="doc-category__eyebrow">Scholarly Works Cited · APA 7th</span>
+                <h2 id="referencesHeading">References</h2>
+                <p>Academic sources cited in Reimagining Literature and Literacy: A Personal Reflection on 21st-Century ELT.</p>
+              </div>
+              <span class="doc-category__count">15 References</span>
+            </div>
+
+            <div class="references-body">
+              <ol class="reference-list">
+                <li>
+                  Bhabha, H. K. (1994). <em>The location of culture</em>. Routledge.
+                </li>
+                <li>
+                  Butler, J. (1990). <em>Gender trouble: Feminism and the subversion of identity</em>. Routledge.
+                </li>
+                <li>
+                  Crenshaw, K. (1989). Demarginalizing the intersection of race and sex: A Black feminist critique of antidiscrimination doctrine, feminist theory and antiracist politics. <em>University of Chicago Legal Forum</em>, <em>1989</em>(1), 139–167. <a href="https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8" target="_blank" rel="noopener noreferrer">https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8</a>
+                </li>
+                <li>
+                  Garland-Thomson, R. (1997). <em>Extraordinary bodies: Figuring physical disability in American culture and literature</em>. Columbia University Press.
+                </li>
+                <li>
+                  Greenblatt, S. (1988). <em>Shakespearean negotiations: The circulation of social energy in Renaissance England</em>. University of California Press.
+                </li>
+                <li>
+                  Hall, S. (Ed.). (1997). <em>Representation: Cultural representations and signifying practices</em>. SAGE Publications.
+                </li>
+                <li>
+                  Hayles, N. K. (2008). <em>Electronic literature: New horizons for the literary</em>. University of Notre Dame Press.
+                </li>
+                <li>
+                  Kress, G. (2010). <em>Multimodality: A social semiotic approach to contemporary communication</em>. Routledge.
+                </li>
+                <li>
+                  Lim, F. V., Toh, W., &amp; Nguyen, T. T. (2022). Multimodality in the English language classroom: A systematic review of literature. <em>Linguistics and Education</em>, <em>69</em>, Article 101048. <a href="https://doi.org/10.1016/j.linged.2022.101048" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.linged.2022.101048</a>
+                </li>
+                <li>
+                  Lim, F. V., Toh, W., &amp; Ong, M. (2024). Assessing multiliteracies: A systematic review and a perspective from Singapore. <em>Asia Pacific Journal of Education</em>, <em>44</em>(3), 597–610. <a href="https://doi.org/10.1080/02188791.2024.2390658" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/02188791.2024.2390658</a>
+                </li>
+                <li>
+                  McCloud, S. (1993). <em>Understanding comics: The invisible art</em>. HarperCollins.
+                </li>
+                <li>
+                  New London Group. (1996). A pedagogy of multiliteracies: Designing social futures. <em>Harvard Educational Review</em>, <em>66</em>(1), 60–93. <a href="https://doi.org/10.17763/haer.66.1.17370n67v22j160u" target="_blank" rel="noopener noreferrer">https://doi.org/10.17763/haer.66.1.17370n67v22j160u</a>
+                </li>
+                <li>
+                  Rahmanu, I. W. E. D., &amp; Molnár, G. (2024). Multimodal immersion in English language learning in higher education: A systematic review. <em>Heliyon</em>, <em>10</em>(19), Article e38357. <a href="https://doi.org/10.1016/j.heliyon.2024.e38357" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.heliyon.2024.e38357</a>
+                </li>
+                <li>
+                  Rosenblatt, L. M. (1978). <em>The reader, the text, the poem: The transactional theory of the literary work</em>. Southern Illinois University Press.
+                </li>
+                <li>
+                  Said, E. W. (1978). <em>Orientalism</em>. Pantheon Books.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer woven-surface">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Academic e-Portfolio</div>
+          <p class="footer-desc">
+            ELT 8214 – 21st Century Literature and Literary Appreciation. Prepared by Gwen Leanne L. Sison and submitted to Dr. Lilibeth Cenojas, Course Professor, Graduate School of Education, University of Southeastern Philippines.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Portfolio Pages</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="topic-presentations.html">My Topic Presentations</a></li>
+            <li><a href="class-outputs.html">Class Presentations &amp; Outputs</a></li>
+            <li><a href="reflections.html">Reflections &amp; Synthesis</a></li>
+            <li><a href="curriculum-vitae.html">Curriculum Vitae</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Academic Information</h3>
+          <ul class="footer-links">
+            <li>University of Southeastern Philippines</li>
+            <li>Graduate School of Education, Davao City</li>
+            <li>Department of Education (DepEd)</li>
+            <li><a href="curriculum-vitae.html#contact">Contact &amp; Credentials</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> Gwen Leanne L. Sison · ELT 8214 Academic e-Portfolio</span>
+        <span>Submitted to Dr. Lilibeth Cenojas · USeP Graduate School of Education</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="documents.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
