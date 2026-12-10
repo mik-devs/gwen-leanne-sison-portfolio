@@ -57,16 +57,6 @@ window.PORTFOLIO_DOCUMENTS = {
   ],
 
   /* --------------------------------------------------------------------------
-     CURRICULUM VITAE (PDF)
-     Displayed on: curriculum-vitae.html & linked from index.html
-     -------------------------------------------------------------------------- */
-  curriculumVitae: {
-    title: 'Curriculum Vitae — Gwen Leanne L. Sison, MEd',
-    pdfPath: 'assets/cv/curriculum-vitae.pdf',
-    downloadName: 'Curriculum-Vitae-Gwen-Leanne-L-Sison.pdf',
-  },
-
-  /* --------------------------------------------------------------------------
      REFLECTIONS & SYNTHESIS: Rotating Quotations
      Verbatim excerpts from Gwen Leanne L. Sison's Reflections & Synthesis essay
      Displayed on: reflections.html (beside steady assets/images/profile.jpg)

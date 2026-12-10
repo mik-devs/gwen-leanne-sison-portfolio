@@ -4,7 +4,6 @@
  * - Sticky header elevation & accessible mobile navigation drawer
  * - Local PDF collection renderer from documents.js (iframes, pop-out, download)
  * - Full-screen native <dialog> PDF lightbox viewer
- * - Curriculum Vitae PDF sync (iframe, pop-out, download)
  * - Category filtering & live search
  * - Reading progress bar & active TOC highlight (Reflections)
  * - Subtle scroll reveal animations (reduced-motion safe)
@@ -338,25 +337,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Sync Curriculum Vitae PDF Links & Embedded Iframe from documents.js
-     ------------------------------------------------------------------------ */
-  if (docsRegistry && docsRegistry.curriculumVitae) {
-    const cv = docsRegistry.curriculumVitae;
-    document.querySelectorAll('[data-cv-iframe]').forEach((frame) => {
-      frame.setAttribute('src', `${cv.pdfPath}#view=FitH`);
-      frame.setAttribute('title', `${cv.title} — Embedded PDF`);
-    });
-    document.querySelectorAll('[data-cv-popout]').forEach((link) => {
-      link.setAttribute('href', cv.pdfPath);
-    });
-    document.querySelectorAll('[data-cv-download]').forEach((link) => {
-      link.setAttribute('href', cv.pdfPath);
-      link.setAttribute('download', cv.downloadName || 'Curriculum-Vitae.pdf');
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Category Filter & Live Search (Presentations, Outputs, Reflections)
+     5. Category Filter & Live Search (Presentations, Outputs, Reflections)
      ------------------------------------------------------------------------ */
   const filterContainer = document.querySelector('[data-filter-container]');
   const filterGrid = document.querySelector('[data-filter-grid]');
@@ -606,14 +587,6 @@
     );
 
     sections.forEach((section) => tocObserver.observe(section));
-  }
-
-  /* ------------------------------------------------------------------------
-     8. Curriculum Vitae Print / Save as PDF Trigger
-     ------------------------------------------------------------------------ */
-  const printCvBtn = document.getElementById('printCvBtn');
-  if (printCvBtn) {
-    printCvBtn.addEventListener('click', () => window.print());
   }
 
   /* ------------------------------------------------------------------------

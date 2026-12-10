@@ -911,36 +911,6 @@ h4 {
   max-width: 64ch;
 }
 
-.page-banner__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
-}
-
-.page-banner__actions .btn--green {
-  background: linear-gradient(135deg, #f0c551, var(--mango-gold));
-  color: var(--text-brown);
-  box-shadow: 0 6px 18px rgba(10, 30, 22, 0.24);
-}
-
-.page-banner__actions .btn--green:hover {
-  background: linear-gradient(135deg, #f6d36c, #f0c551);
-  color: var(--text-brown);
-}
-
-.page-banner__actions .btn--outline {
-  color: var(--banner-cream);
-  border-color: rgba(255, 248, 232, 0.45);
-  background-color: rgba(255, 248, 232, 0.06);
-}
-
-.page-banner__actions .btn--outline:hover {
-  background-color: var(--banner-cream);
-  border-color: var(--banner-cream);
-  color: var(--forest-primary);
-}
-
 /* ==========================================================================
    Editorial Narrative & Portfolio Components (Home)
    ========================================================================== */
@@ -1580,6 +1550,38 @@ h4 {
   margin-top: 3px;
 }
 
+.cv-social-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cv-social-icon-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--forest-primary);
+  color: var(--mango-gold);
+  border: 1.5px solid rgba(233, 184, 63, 0.45);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.22s var(--ease-out), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cv-social-icon-link:hover {
+  transform: translateY(-2px) scale(1.08);
+  background: var(--mango-gold);
+  color: var(--forest-primary);
+  border-color: var(--mango-gold);
+  box-shadow: var(--shadow-sm);
+}
+
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1925,14 +1927,6 @@ h4 {
   border-bottom: 1px solid var(--border-warm);
 }
 
-.pdf-frame-wrap--cv {
-  height: 680px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-warm);
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
-}
-
 .pdf-frame {
   width: 100%;
   height: 100%;
@@ -1975,116 +1969,9 @@ h4 {
   height: 100%;
 }
 
-.pdf-cv-panel {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-warm);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.pdf-cv-panel__head {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px 28px;
-  background: linear-gradient(135deg, var(--forest-primary) 0%, var(--forest-secondary) 64%, #1d5943 100%);
-  color: var(--banner-cream);
-  border-bottom: 3px solid var(--mango-gold);
-}
-
-.pdf-cv-panel__head.woven-surface::before {
-  opacity: 0.08;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23E9B83F' stroke-width='1'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Cpath d='M32 24 L40 32 L32 40 L24 32 Z' fill='%23E9B83F' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-.pdf-cv-panel__title-group {
-  position: relative;
-  z-index: 1;
-}
-
-.pdf-cv-panel__head h2 {
-  color: var(--banner-cream);
-  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-  margin-top: 6px;
-}
-
-.pdf-cv-panel__head p {
-  margin: 5px 0 0;
-  font-size: 0.9rem;
-  color: rgba(255, 248, 232, 0.88);
-}
-
-.pdf-cv-panel__actions {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.pdf-cv-btn-popout {
-  color: var(--banner-cream);
-  border-color: rgba(255, 248, 232, 0.48);
-  background: rgba(255, 248, 232, 0.08);
-}
-
-.pdf-cv-btn-popout:hover {
-  background: var(--banner-cream);
-  border-color: var(--banner-cream);
-  color: var(--forest-primary);
-}
-
-.pdf-cv-panel__body {
-  padding: 20px;
-  background: var(--bg-cream);
-}
-
-.pdf-cv-panel__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 13px 24px;
-  background: var(--bg-tint);
-  border-top: 1px solid var(--border-warm);
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.pdf-cv-panel__file {
-  font-weight: 700;
-  color: var(--forest-primary);
-}
-
-.pdf-cv-panel__hint a {
-  color: var(--forest-primary);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--mango-gold);
-  text-underline-offset: 2px;
-}
-
-.pdf-cv-panel__hint a:hover {
-  color: var(--warm-orange);
-}
-
-@media (max-width: 960px) {
-  .pdf-frame-wrap--cv {
-    height: 540px;
-  }
-}
-
 @media (max-width: 640px) {
   .pdf-frame-wrap {
     height: 290px;
-  }
-  .pdf-frame-wrap--cv {
-    height: 460px;
   }
   .pdf-card__body {
     padding: 18px;
@@ -3427,50 +3314,5 @@ html.js-reveal .reveal:not(.is-visible) {
 
   .search-box {
     flex: 1 1 100%;
-  }
-}
-
-/* ==========================================================================
-   Print Styles (Clean Academic CV Printing)
-   ========================================================================== */
-@media print {
-  .woven-ribbon,
-  .site-header,
-  .page-banner__actions,
-  .site-footer,
-  .mobile-drawer,
-  .mobile-backdrop,
-  .no-print {
-    display: none !important;
-  }
-
-  body {
-    background: #ffffff;
-    color: #111111;
-    font-size: 11pt;
-  }
-
-  .page-banner {
-    background: #ffffff !important;
-    color: #111111 !important;
-    padding: 0 0 16px;
-    border-bottom: 2px solid #1d4b3a;
-  }
-
-  .page-banner h1,
-  .page-banner p {
-    color: #111111 !important;
-  }
-
-  .cv-shell {
-    grid-template-columns: 240px 1fr;
-    gap: 20px;
-  }
-
-  .cv-aside,
-  .cv-section {
-    box-shadow: none;
-    border: 1px solid #cccccc;
-    break-inside: avoid;
   }
 }
