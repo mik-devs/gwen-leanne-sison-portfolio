@@ -590,16 +590,18 @@
   }
 
   /* ------------------------------------------------------------------------
-     8B. Embedded Google Drive Folder List/Grid Toggle (All Workshop Files)
+     8B. Embedded Google Drive Folder List/Grid Toggle (Per Panel)
      ------------------------------------------------------------------------ */
-  const workshopDriveFrame = document.getElementById('workshopDriveFrame');
-  if (workshopDriveFrame) {
-    const folderId = workshopDriveFrame.dataset.folderId;
-    const driveViewButtons = Array.from(document.querySelectorAll('[data-drive-view]'));
+  document.querySelectorAll('.drive-embed-panel').forEach((panel) => {
+    const driveFrame = panel.querySelector('.drive-embed-frame[data-folder-id]');
+    if (!driveFrame) return;
+
+    const folderId = driveFrame.dataset.folderId;
+    const driveViewButtons = Array.from(panel.querySelectorAll('[data-drive-view]'));
     driveViewButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.driveView === 'grid' ? 'grid' : 'list';
-        workshopDriveFrame.setAttribute(
+        driveFrame.setAttribute(
           'src',
           `https://drive.google.com/embeddedfolderview?id=${folderId}#${mode}`
         );
@@ -610,7 +612,7 @@
         });
       });
     });
-  }
+  });
 
   /* ------------------------------------------------------------------------
      9. Subtle Scroll Reveal Animations (Reduced-Motion & Tall-Element Safe)
