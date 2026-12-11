@@ -3303,17 +3303,52 @@ html.js-reveal .reveal:not(.is-visible) {
 }
 
 @media (max-width: 860px) {
+  .nav-bar {
+    gap: 12px;
+  }
+
+  .nav-bar > nav {
+    display: none;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .brand__text {
+    min-width: 0;
+  }
+
+  .site-header .brand__title,
+  .site-header .brand__sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .nav-links {
     display: none;
   }
 
   .nav-toggle {
     display: inline-flex;
+    flex: 0 0 44px;
   }
 
   .cv-callout {
     grid-template-columns: 1fr;
     padding: 28px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header .brand__sub {
+    display: none;
+  }
+
+  .site-header .brand__title {
+    font-size: 1rem;
   }
 }
 
