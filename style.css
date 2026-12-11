@@ -2947,6 +2947,26 @@ h4 {
   transform: scale(1.03);
 }
 
+.workshop-card__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-tint);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.workshop-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.workshop-card:hover .workshop-card__thumb img {
+  transform: scale(1.03);
+}
+
 .workshop-card__caption {
   position: absolute;
   left: 14px;
