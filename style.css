@@ -2943,6 +2943,13 @@ h4 {
   transition: transform 0.55s var(--ease-out);
 }
 
+.workshop-card__media--landscape {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  align-self: center;
+}
+
 .workshop-card:hover .workshop-card__media img {
   transform: scale(1.03);
 }
@@ -3042,6 +3049,10 @@ h4 {
     min-height: 260px;
     border-left: 0;
     border-top: 1px solid var(--border-warm);
+  }
+
+  .workshop-card__media--landscape {
+    min-height: 0;
   }
 }
 
